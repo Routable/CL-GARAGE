@@ -1,27 +1,3 @@
-// Gallery images
-const galleryImages = [
-    'images/468392295_122180696618089010_8376432081881293387_n.jpg',
-    'images/468392523_122180696420089010_4878263504062293803_n.jpg',
-    'images/468396219_122180696612089010_3098517617118926488_n.jpg',
-    'images/468943546_122181648626089010_1142612297869676178_n.jpg',
-    'images/469992638_122182953338089010_2207688720511222901_n.jpg',
-    'images/470136107_122183248916089010_5211484808652831343_n.jpg',
-    'images/470175839_122183005148089010_8634956580778405808_n.jpg',
-    'images/470797252_122184041192089010_4992250282398241288_n.jpg',
-    'images/470884084_122184215954089010_1093415500512629845_n.jpg',
-    'images/471049567_122184069392089010_242391431341914184_n.jpg',
-    'images/473077776_122186821736089010_4126034159607947473_n.jpg',
-    'images/474516570_122187956126089010_8235443722447263072_n.jpg',
-    'images/474812323_122188316948089010_5715833003451321533_n.jpg',
-    'images/490298316_122199167324089010_8153817747175219380_n.jpg',
-    'images/527058997_122215010264089010_1540425227165182264_n.jpg',
-    'images/528579072_122215010246089010_5501764990787813057_n.jpg',
-    'images/586717721_122228950322089010_7820275353866029325_n.jpg',
-    'images/IMG_0547.jpeg',
-    'images/IMG_7841.jpeg',
-    'images/IMG_7848.jpeg'
-];
-
 // Mobile menu toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
@@ -71,79 +47,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Load gallery images
-function loadGallery() {
-    const galleryGrid = document.getElementById('galleryGrid');
-    
-    galleryImages.forEach((image, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
-        galleryItem.setAttribute('data-index', index);
-        
-        const img = document.createElement('img');
-        img.src = image;
-        img.alt = `Curtis Lacroix's Garage - Project ${index + 1}`;
-        img.loading = 'lazy';
-        
-        galleryItem.appendChild(img);
-        galleryGrid.appendChild(galleryItem);
-        
-        // Add click event for lightbox
-        galleryItem.addEventListener('click', () => openLightbox(index));
-    });
-}
-
-// Lightbox functionality
-let currentImageIndex = 0;
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxClose = document.querySelector('.lightbox-close');
-const lightboxPrev = document.querySelector('.lightbox-prev');
-const lightboxNext = document.querySelector('.lightbox-next');
-
-function openLightbox(index) {
-    currentImageIndex = index;
-    lightboxImg.src = galleryImages[index];
-    lightbox.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-    lightbox.style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
-
-function showPrevImage() {
-    currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
-    lightboxImg.src = galleryImages[currentImageIndex];
-}
-
-function showNextImage() {
-    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
-    lightboxImg.src = galleryImages[currentImageIndex];
-}
-
-// Lightbox event listeners
-lightboxClose.addEventListener('click', closeLightbox);
-lightboxPrev.addEventListener('click', showPrevImage);
-lightboxNext.addEventListener('click', showNextImage);
-
-// Close lightbox when clicking outside the image
-lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-        closeLightbox();
-    }
-});
-
-// Keyboard navigation for lightbox
-document.addEventListener('keydown', (e) => {
-    if (lightbox.style.display === 'block') {
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') showPrevImage();
-        if (e.key === 'ArrowRight') showNextImage();
-    }
-});
-
 // Intersection Observer for fade-in animations
 const observerOptions = {
     threshold: 0.1,
@@ -159,10 +62,8 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Observe service cards and gallery items for animations
+// Observe service cards for animations
 document.addEventListener('DOMContentLoaded', () => {
-    loadGallery();
-    
     // Add fade-in animation styles
     const animatedElements = document.querySelectorAll('.service-card, .info-card');
     animatedElements.forEach(el => {
@@ -254,7 +155,7 @@ contactForm.addEventListener('submit', async (e) => {
                 'Accept': 'application/json'
             },
             body: JSON.stringify({
-                access_key: '06926681-5ca4-4bba-ad52-3cd56923e3b2',
+                access_key: 'f7923c54-e9b7-4e3e-9436-ef2fe0fcd5b8',
                 name: formData.name,
                 email: formData.email,
                 phone: formData.phone,
