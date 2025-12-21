@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curtis Lacroix's Garage - Professional dirt bike, motorcycle, and small engine repair in Cherryville. Servicing off-road dirtbikes, quads, boats, and more.">
+    <title>Curtis Lacroix's Garage - Motorcycle & Small Engine Repair</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/cl_garage_logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/cl_garage_logo.png">
+    <link rel="apple-touch-icon" href="images/cl_garage_logo.png">
+    <link rel="shortcut icon" href="images/cl_garage_logo.png">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="images/cl_garage_logo.png" alt="Curtis Lacroix's Garage Logo" class="logo-img">
+                <span class="logo-text">Curtis Lacroix's Garage</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="images/cl_garage_logo.png" alt="Curtis Lacroix's Garage Logo" class="hero-logo">
+            <h1 class="hero-title">Curtis Lacroix's Garage</h1>
+            <p class="hero-subtitle">Professional Motorcycle & Small Engine Repair</p>
+            <p class="hero-description">From off-road dirtbikes to quads to boats! Let us help you get your toys up and running!</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#services" class="btn btn-secondary">Our Services</a>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/CurtisLacroixGarage/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/curtislacroix/?hl=en" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Expert repair and maintenance for all your powersports needs</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3>Dirt Bikes & Motorcycles</h3>
+                    <p>Complete repair and maintenance services for all makes and models of dirt bikes and motorcycles.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>ATVs & Quads</h3>
+                    <p>Expert diagnostics and repairs for ATVs and quads to keep you riding on any terrain.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Boats & Watercraft</h3>
+                    <p>Professional boat engine repair and maintenance to keep you on the water.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Small Engine Repair</h3>
+                    <p>Comprehensive small engine repair services for all your outdoor equipment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Maintenance & Tune-ups</h3>
+                    <p>Regular maintenance and tune-up services to keep your equipment running smoothly.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Pick-up & Drop-off</h3>
+                    <p>Convenient local pick-up and drop-off service from Vernon. Contact us for details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Work</h2>
+            <p class="section-subtitle">Check out some of the projects we've completed</p>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to get your toys up and running?</p>
+            <div class="contact-content">
+                <div class="contact-form-wrapper">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="dirt-bike">Dirt Bike / Motorcycle</option>
+                                <option value="atv-quad">ATV / Quad</option>
+                                <option value="boat">Boat / Watercraft</option>
+                                <option value="small-engine">Small Engine</option>
+                                <option value="pickup">Pick-up / Drop-off Service</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <!-- Honeypot field for bot protection -->
+                        <div class="honeypot">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <!-- Math challenge for additional bot protection -->
+                        <div class="form-group bot-check">
+                            <label for="mathAnswer">Anti-spam: What is <span id="mathQuestion"></span>? *</label>
+                            <input type="text" id="mathAnswer" name="mathAnswer" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Sending...
+                            </span>
+                        </button>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:curtislacroixsgarage@gmail.com">curtislacroixsgarage@gmail.com</a></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Hours</h3>
+                        <p><strong>Monday - Friday</strong></p>
+                        <p>9:00 AM - 5:00 PM</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h3>Follow Us</h3>
+                        <div class="contact-social">
+                            <a href="https://www.facebook.com/CurtisLacroixGarage/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </a>
+                            <a href="https://www.instagram.com/curtislacroix/?hl=en" target="_blank" rel="noopener noreferrer" class="social-btn">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Full Width Map Section -->
+            <div class="map-section">
+                <div class="map-header">
+                    <div class="map-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="map-info">
+                        <h3>Find Us</h3>
+                        <p>1391 BC-6, North Okanagan E, BC V0E 2G1</p>
+                        <p class="map-detail">We offer local pick-up and drop-off from Vernon</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=1391+BC-6+North+Okanagan+E+BC+V0E+2G1" target="_blank" rel="noopener noreferrer" class="directions-btn">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+                <div class="map-container-full">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10204.82902172295!2d-118.7154778949319!3d50.2507133016782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x537c321412d6498d%3A0xf31332420f5e3e48!2s1391%20BC-6%2C%20North%20Okanagan%20E%2C%20BC%20V0E%202G1!5e0!3m2!1sen!2sca!4v1765229049884!5m2!1sen!2sca" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Curtis Lacroix's Garage</h3>
+                    <p>Professional motorcycle and small engine repair services in Cherryville, BC</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/CurtisLacroixGarage/" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/curtislacroix/?hl=en" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Curtis Lacroix's Garage. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-nav">
+            <button class="lightbox-prev">&#10094;</button>
+            <button class="lightbox-next">&#10095;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
