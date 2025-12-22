@@ -1,3 +1,100 @@
+// Hero Background Carousel
+(function() {
+    const images = [
+        'images/banner/cl-garage-bg-1.png',
+        'images/banner/cl-garage-bg-2.png',
+        'images/banner/cl-garage-bg-3.png',
+        'images/banner/cl-garage-bg-4.png',
+        'images/banner/cl-garage-bg-5.png',
+        'images/banner/cl-garage-bg-6.png',
+        'images/banner/cl-garage-bg-7.png',
+        'images/banner/cl-garage-bg-8.png',
+        'images/banner/cl-garage-bg-9.png',
+        'images/banner/cl-garage-bg-10.png'
+    ];
+
+    const slides = document.querySelectorAll('.hero-bg-slide');
+    if (slides.length < 2) return; // Need at least 2 slides for crossfade
+
+    let currentIndex = Math.floor(Math.random() * images.length); // Random start
+    let currentSlide = 0;
+    let isInitialized = false;
+    let rotationInterval = null;
+
+    // Preload and initialize first image - only show when loaded
+    const firstImage = new Image();
+    firstImage.onload = function() {
+        slides[0].style.backgroundImage = `url('${images[currentIndex]}')`;
+        // Small delay to ensure CSS is ready
+        requestAnimationFrame(() => {
+            slides[0].classList.add('active');
+            isInitialized = true;
+            
+            // Start rotation after first image is displayed
+            rotationInterval = setInterval(rotateBackground, 6000);
+        });
+        
+        // Preload next image after first is showing
+        currentIndex = (currentIndex + 1) % images.length;
+        const secondImage = new Image();
+        secondImage.onload = function() {
+            slides[1].style.backgroundImage = `url('${images[currentIndex]}')`;
+        };
+        secondImage.src = images[currentIndex];
+    };
+    
+    // Handle load errors
+    firstImage.onerror = function() {
+        console.error('Failed to load initial background image:', images[currentIndex]);
+        // Try next image
+        currentIndex = (currentIndex + 1) % images.length;
+        firstImage.src = images[currentIndex];
+    };
+    
+    firstImage.src = images[currentIndex];
+
+    function rotateBackground() {
+        if (!isInitialized) return; // Don't rotate until initialized
+        const activeSlide = currentSlide;
+        const nextSlide = (currentSlide + 1) % slides.length;
+
+        // Prepare the next image index for after this transition
+        const nextImageIndex = (currentIndex + 1) % images.length;
+        
+        // Preload the next image before displaying
+        const preloadImg = new Image();
+        preloadImg.onload = function() {
+            // Set the background image on the next slide
+            slides[nextSlide].style.backgroundImage = `url('${images[currentIndex]}')`;
+            
+            // Force a reflow to ensure the background is set before transition
+            void slides[nextSlide].offsetWidth;
+            
+            // Start crossfade - both slides will be visible during transition
+            slides[nextSlide].classList.add('active');
+            slides[activeSlide].classList.remove('active');
+
+            // After transition completes, prepare the now-inactive slide with the next image
+            setTimeout(() => {
+                currentIndex = nextImageIndex;
+                // Preload the image that will be used two rotations from now
+                const futurePreload = new Image();
+                futurePreload.src = images[currentIndex];
+            }, 2100);
+
+            currentSlide = nextSlide;
+        };
+        
+        preloadImg.onerror = function() {
+            console.error('Failed to load background image:', images[currentIndex]);
+            // Skip to next image
+            currentIndex = nextImageIndex;
+        };
+        
+        preloadImg.src = images[currentIndex];
+    }
+})();
+
 // Mobile menu toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');

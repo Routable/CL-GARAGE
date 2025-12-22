@@ -138,13 +138,39 @@ body {
     position: relative;
     height: 100vh;
     min-height: 600px;
-    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(231, 76, 60, 0.2) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--white);
     overflow: hidden;
+}
+
+/* Background Carousel */
+.hero-background-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+}
+
+.hero-bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.hero-bg-slide.active {
+    opacity: 0.3;
 }
 
 .hero::before {
@@ -154,8 +180,9 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('images/f06100b8-b155-4151-a4ef-a1768d74070f.png') center/cover;
-    opacity: 0.15;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .hero-overlay {
@@ -164,24 +191,41 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1;
 }
 
 .hero-content {
     position: relative;
-    z-index: 1;
-    max-width: 800px;
+    z-index: 2;
+    max-width: 100%;
+    width: 100%;
     padding: 20px;
     animation: fadeInUp 1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .hero-logo {
-    width: 180px;
+    width: 1100px;
+    max-width: 90%;
     height: auto;
     margin: 0 auto 1.5rem;
     display: block;
     animation: fadeIn 1.5s ease;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.hero-banner {
+    width: 100%;
+    max-width: 1400px;
+    height: auto;
+    margin: 0 auto 0;
+    display: block;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+    animation: fadeIn 1.5s ease;
+    position: relative;
 }
 
 .hero-title {
@@ -207,15 +251,21 @@ body {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 2rem;
+    margin-bottom: 0.75rem;
     flex-wrap: wrap;
+    position: absolute;
+    bottom: 24%;
+    left: 51%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 10;
 }
 
 .btn {
-    padding: 12px 30px;
-    border-radius: 50px;
+    padding: 15px 40px;
+    border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
+    font-size: 1.1rem;
     transition: all 0.3s ease;
     display: inline-block;
 }
@@ -232,14 +282,15 @@ body {
 }
 
 .btn-secondary {
-    background: transparent;
+    background: rgba(0, 0, 0, 0.8);
     color: var(--white);
-    border: 2px solid var(--white);
+    border: 2px solid rgba(0, 0, 0, 0.8);
 }
 
 .btn-secondary:hover {
-    background: var(--white);
-    color: var(--primary-color);
+    background: var(--secondary-color);
+    color: var(--white);
+    border-color: var(--secondary-color);
     transform: translateY(-2px);
 }
 
@@ -247,24 +298,32 @@ body {
     display: flex;
     gap: 1rem;
     justify-content: center;
+    position: absolute;
+    bottom: 17%;
+    right: 8%;
+    left: auto;
+    transform: none;
+    z-index: 10;
 }
 
 .social-icon {
     width: 50px;
     height: 50px;
-    border: 2px solid var(--white);
+    border: 2px solid rgba(0, 0, 0, 0.8);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--white);
+    background: rgba(0, 0, 0, 0.8);
     font-size: 1.3rem;
     transition: all 0.3s ease;
 }
 
 .social-icon:hover {
-    background: var(--white);
-    color: var(--primary-color);
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--white);
     transform: translateY(-3px);
 }
 
@@ -272,6 +331,22 @@ body {
 .services {
     padding: 80px 20px;
     background: var(--bg-light);
+}
+
+/* Services Banner Header */
+.services-banner-header {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    display: block;
+    margin: 0 auto 0;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+    transform: rotate(0deg);
+}
+
+.services-banner-header:hover {
+    transform: rotate(0deg) scale(1.01);
 }
 
 .section-title {
@@ -290,14 +365,14 @@ body {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
     margin-top: 2rem;
 }
 
 .service-card {
     background: var(--card-bg);
-    padding: 2rem;
+    padding: 3rem 2.5rem;
     border-radius: 10px;
     text-align: center;
     box-shadow: var(--shadow);
@@ -312,25 +387,43 @@ body {
 }
 
 .service-icon {
-    font-size: 3rem;
+    font-size: 4rem;
     color: var(--primary-color);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .service-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
     color: var(--white);
 }
 
 .service-card p {
     color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
 /* Gallery Section */
 .gallery {
     padding: 80px 20px;
     background: var(--bg-dark);
+}
+
+/* Facebook Banner Header */
+.facebook-banner-header {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    display: block;
+    margin: 0 auto 1rem;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+    transform: rotate(14deg);
+}
+
+.facebook-banner-header:hover {
+    transform: rotate(16.5deg) scale(1.01);
 }
 
 /* Facebook Feed Wrapper */
@@ -913,7 +1006,7 @@ body {
 
 .footer-content {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 2rem;
     margin-bottom: 2rem;
 }
@@ -1052,6 +1145,8 @@ body {
     .hero-buttons {
         flex-direction: column;
         align-items: center;
+        bottom: 60px;
+        gap: 0.5rem;
     }
 
     .btn {
@@ -1134,6 +1229,16 @@ body {
         margin-bottom: 2rem;
     }
 
+    .facebook-banner-header {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .services-banner-header {
+        max-width: 100%;
+        margin-bottom: 0;
+    }
+
     .contact-form-wrapper {
         padding: 1.5rem;
     }
@@ -1195,7 +1300,19 @@ body {
     }
 
     .hero-logo {
-        width: 140px;
+        width: 500px;
+    }
+
+    .hero-banner {
+        max-width: 95%;
+    }
+    
+    .hero-buttons {
+        bottom: 40px;
+    }
+    
+    .social-links {
+        bottom: 10px;
     }
 
     .footer-logo {
