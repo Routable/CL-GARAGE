@@ -301,3 +301,22 @@ function showMessage(message, type) {
         }, 5000);
     }
 }
+
+// Swap hero banner for mobile devices
+function swapBannerForMobile() {
+    const heroBanner = document.querySelector('.hero-banner');
+    if (!heroBanner) return;
+    
+    // Check if screen width is mobile (480px or less)
+    if (window.matchMedia('(max-width: 480px)').matches) {
+        heroBanner.src = 'images/post_it_banner_header_mobile.png';
+    } else {
+        heroBanner.src = 'images/post_it_banner_header.png';
+    }
+}
+
+// Run on page load
+swapBannerForMobile();
+
+// Run on window resize
+window.addEventListener('resize', swapBannerForMobile);
